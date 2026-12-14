@@ -153,6 +153,19 @@ GRUB_DISK="${GRUB_DISK}"
 
 hwclock --systohc
 pacman -Sy --noconfirm
+pacman -S artix-archlinux-suppot --noconfirm
+
+if ! grep -q '^\[multilib\]\$' /etc/pacman.conf; then
+    cat >> /etc/pacman.conf <<'MULTILIB_EOF'
+
+[multilib]
+Include = /etc/pacman.d/mirrorlist-arch
+
+[extra]
+Include = /etc/pacman.d/mirrorlist-arch
+MULTILIB_EOF
+sed -i 's/^\s*#\?\s*ParallelDownloads.*/ParallelDownloads = 15\nILoveCandy\nColor/' /etc/pacman.conf
+pacman -Sy --noconfirm
 
 echo "\${NEW_HOSTNAME}" > /etc/hostname
 cat > /etc/hosts <<EOF
